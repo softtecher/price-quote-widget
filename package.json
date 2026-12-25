@@ -1,0 +1,15 @@
+{
+  "name": "price-quote-widget",
+  "version": "1.0.0",
+  "description": "An instant price calculator you can add to any website with one script. No dependencies.",
+  "type": "module",
+  "main": "src/quote.js",
+  "exports": { ".": "./src/quote.js", "./widget": "./src/widget.js" },
+  "files": ["src"],
+  "scripts": { "test": "node --test" },
+  "keywords": ["quote", "price-calculator", "web-component", "widget", "booking"],
+  "homepage": "https://softtecher.github.io/price-quote-widget/",
+  "repository": { "type": "git", "url": "git+https://github.com/softtecher/price-quote-widget.git" },
+  "author": "SoftTecher (https://softtecher.com)",
+  "license": "MIT"
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price quote widget: live demo</title>
+<meta name="description" content="An instant price calculator you can add to any website with one script.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23dc300e'/%3E%3Cpath d='M9 12h14M9 20h14' stroke='white' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0c0e;color:#f5f6f7;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:clamp(32px,7vw,88px) 20px;display:grid;grid-template-columns:1fr minmax(0,460px);gap:clamp(32px,6vw,80px);align-items:start}
+h1{font-size:clamp(2.2rem,5.4vw,3.9rem);line-height:1.04;letter-spacing:-.045em;margin:0 0 20px;font-weight:600;text-wrap:balance}
+p{color:#b3b6be;max-width:46ch;margin:0 0 24px}a{color:#ff7a5e}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #3a3d45;background:none;color:inherit;font:inherit;cursor:pointer}
+.pick button[aria-pressed=true]{background:#f5f6f7;color:#0b0c0e;border-color:#f5f6f7}
+pre{margin:28px 0 0;padding:16px;border-radius:14px;background:#15171b;color:#cfd2d8;font-size:14px;overflow:auto;min-height:56px;white-space:pre-wrap}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>Let customers see the price first.</h1>
+    <p>Pick a business below. The same script runs all three; only a small settings file changes.</p>
+    <div class="pick" id="pick"></div>
+    <pre id="out" aria-live="polite">Press "Request" to see what your website receives.</pre>
+    <p style="margin-top:24px"><a href="https://github.com/softtecher/price-quote-widget">Code and setup on GitHub</a></p>
+  </div>
+  <price-quote theme="dark" id="q"></price-quote>
+</main>
+<script type="module">
+import './src/widget.js';
+const demos = {
+  Cleaning: { title:'Home cleaning', base:40, minimum:75, note:'Sample prices for the demo.', button:'Request this clean', fields:[
+    {id:'rooms',type:'number',label:'Bedrooms',hint:'One is included',min:1,max:6,value:2,price:20,included:1},
+    {id:'depth',type:'choice',label:'Type of clean',options:[{id:'regular',label:'Regular'},{id:'deep',label:'Deep clean',multiply:1.5}]},
+    {id:'oven',type:'toggle',label:'Inside the oven',price:15},{id:'windows',type:'toggle',label:'Inside windows',price:25}]},
+  Venue: { title:'Hall booking', base:600, note:'Sample prices for the demo.', button:'Request this date', fields:[
+    {id:'guests',type:'number',label:'Guests',hint:'100 are included',min:50,max:500,step:50,value:150,price:4,included:100},
+    {id:'day',type:'choice',label:'Day',options:[{id:'week',label:'Weekday'},{id:'weekend',label:'Weekend',multiply:1.25}]},
+    {id:'decor',type:'toggle',label:'Stage decoration',price:350},{id:'sound',type:'toggle',label:'Sound system',price:180}]},
+  Website: { title:'Website project', base:399, note:'Sample prices for the demo.', button:'Request this quote', fields:[
+    {id:'pages',type:'number',label:'Pages',hint:'Five are included',min:5,max:40,value:8,price:45,included:5},
+    {id:'kind',type:'choice',label:'Type',options:[{id:'site',label:'Business site'},{id:'shop',label:'Online store',price:400}]},
+    {id:'copy',type:'toggle',label:'Copywriting',price:200}]},
+};
+const q = document.getElementById('q'), pick = document.getElementById('pick'), out = document.getElementById('out');
+const show = (name) => { q.config = demos[name]; for (const b of pick.children) b.setAttribute('aria-pressed', b.textContent === name); };
+for (const name of Object.keys(demos)) { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.onclick = () => show(name); pick.append(b); }
+q.addEventListener('quote-request', (e) => { out.textContent = JSON.stringify({ answers: e.detail.answers, total: e.detail.total }, null, 2); });
+show('Cleaning');
+</script>
+</body>
+</html>
